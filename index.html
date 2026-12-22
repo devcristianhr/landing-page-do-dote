@@ -115,14 +115,42 @@
       .jornada .kv{align-items:center}
       .jornada .kv b{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.05em}
       .jornada .here{color:var(--brick)}
-      .ben-grid{display:flex;gap:12px}
-      .ben{flex:1;background:#fffaf1;border:1px solid rgba(60,40,20,.11);border-radius:19px;padding:16px 10px 14px;text-align:center;box-shadow:0 8px 20px rgba(84,56,24,.07)}
-      .ben .ring{width:68px;height:68px;margin:0 auto;background:conic-gradient(var(--c,var(--ember)) 0 var(--p,50%),#e8dcc6 var(--p,50%) 100%)}
-      .ben .ring b{width:54px;height:54px;font-size:14px}
-      .ben .bname{margin:11px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a3a24}
-      .ben .bval{margin:4px 0 0;font-family:var(--display);font-size:25px;line-height:1;color:#211a13;font-variant-numeric:tabular-nums;white-space:nowrap}
-      .ben .bval small{font-size:15px}
-      .ben .bsub{margin:5px 0 0;font-size:11.5px;color:#7a6a58}
+      .w-kicker{margin:-2px 0 3px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9a3a24}
+      .w-title{margin:0;font-family:var(--display);font-weight:400;font-size:32px;line-height:1;color:#211a13}
+      .w-sub{margin:5px 0 11px;font-size:12.5px;color:#7a6a58}
+      .wallet{position:relative;overflow:hidden;border-radius:18px;color:#fff;padding:13px 17px 12px;
+        box-shadow:0 16px 28px rgba(60,20,8,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+      .wallet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:
+        linear-gradient(118deg,transparent 52%,rgba(255,255,255,.09) 52% 66%,transparent 66%),
+        linear-gradient(64deg,transparent 60%,rgba(0,0,0,.16) 60% 76%,transparent 76%),
+        linear-gradient(158deg,transparent 68%,rgba(255,255,255,.07) 68% 84%,transparent 84%),
+        linear-gradient(96deg,transparent 78%,rgba(0,0,0,.12) 78% 90%,transparent 90%)}
+      .wallet>*{position:relative;z-index:1}
+      .wallet.red{width:calc(100% - 10px);z-index:2;background:linear-gradient(135deg,#cf3520 0%,#b42312 52%,#8c1a0d 100%)}
+      .wallet.char{width:calc(100% - 10px);margin:-21px 0 0 10px;padding-top:33px;
+        background:linear-gradient(135deg,#2b2723 0%,#1c1916 55%,#100e0c 100%);box-shadow:0 16px 28px rgba(20,14,8,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+      .w-top{display:flex;align-items:flex-start;gap:11px}
+      .w-ico{flex:none;margin-top:2px}
+      .w-ico svg{width:27px;height:27px;display:block}
+      .w-seal{margin:0;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.82}
+      .w-name{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.05;letter-spacing:.01em;white-space:nowrap}
+      .w-nfc{margin-left:auto;flex:none;opacity:.92}
+      .w-nfc svg{width:23px;height:23px;display:block}
+      .w-resta{margin:9px 0 0;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+      .w-val{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:27px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .w-val small{font-family:var(--font);font-size:12.5px;font-weight:600;opacity:.75;margin-left:5px}
+      .w-bar{display:flex;align-items:center;gap:10px;margin-top:9px}
+      .w-bar .track{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.34);overflow:hidden}
+      .w-bar .track i{display:block;height:100%;border-radius:99px;background:#fff}
+      .wallet.char .track{background:rgba(255,255,255,.18)}
+      .wallet.char .track i{background:linear-gradient(90deg,var(--brick),var(--ember2))}
+      .w-bar b{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+      .w-note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#fffaf1;border:1px solid rgba(60,40,20,.11);
+        border-radius:15px;padding:11px 13px;box-shadow:0 8px 20px rgba(84,56,24,.07)}
+      .w-note svg{width:18px;height:18px;flex:none;color:var(--brick);margin-top:1px}
+      .w-note strong{display:block;font-size:13.5px;color:#211a13}
+      .w-note span{font-size:12px;color:#7a6a58}
+      .btns span.plain{border-radius:13px;font-size:13.5px;letter-spacing:0;padding:12px 4px;background:#fffaf1}
       .float{position:absolute;z-index:6;display:flex;align-items:center;gap:11px;max-width:212px;padding:13px 16px 13px 13px;border-radius:18px;
         background:rgba(26,19,13,.88);border:1px solid rgba(255,138,42,.42);box-shadow:0 20px 42px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
       .float .fic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(242,98,15,.18);color:var(--ember2)}
@@ -181,11 +209,16 @@
         .row .val{font-size:26px}
         .ring{width:66px;height:66px}
         .ring b{width:52px;height:52px}
-        .ben{padding:13px 8px 11px}
-        .ben .ring{width:56px;height:56px}
-        .ben .ring b{width:44px;height:44px;font-size:12.5px}
-        .ben .bname{margin-top:8px}
-        .ben .bval{font-size:21px}
+        .w-title{font-size:29px}
+        .w-sub{margin-bottom:9px}
+        .wallet{padding:12px 15px 11px}
+        .wallet.char{margin-top:-19px;padding-top:30px}
+        .w-ico svg{width:24px;height:24px}
+        .w-name{font-size:21px}
+        .w-resta{margin-top:7px}
+        .w-val{font-size:25px}
+        .w-bar{margin-top:8px}
+        .w-note{margin-top:10px;padding:10px 12px}
         .slide-name{min-width:0}
         .cards{grid-template-columns:1fr 1fr;margin-top:38px}
         .install{flex-direction:column;align-items:flex-start;gap:14px}
@@ -252,31 +285,36 @@
                   </section>
 
                   <section class="slide" data-name="Benefícios">
-                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span></div>
-                    <p class="back">‹ VOLTAR · BENEFÍCIOS</p>
-                    <div class="ben-grid">
-                      <div class="ben" style="--p:62%;--c:var(--ember)">
-                        <div class="ring"><b>62%</b></div>
-                        <p class="bname">Alimentação</p>
-                        <p class="bval"><small>R$</small> 465<small>,00</small></p>
-                        <p class="bsub">de R$ 750,00</p>
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span>
+                      <span class="dots"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span></span></div>
+                    <p class="w-kicker">Seus benefícios</p>
+                    <p class="w-title">Benefícios</p>
+                    <p class="w-sub">Seus cartões de benefício.</p>
+                    <div class="wallet red">
+                      <div class="w-top">
+                        <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+                        <div><p class="w-seal">Benefício</p><p class="w-name">Alimentação</p></div>
+                        <span class="w-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M11.8 6.2a8.2 8.2 0 0 1 0 11.6"/><path d="M15.1 3.8a11.6 11.6 0 0 1 0 16.4"/></svg></span>
                       </div>
-                      <div class="ben" style="--p:39%;--c:var(--brick)">
-                        <div class="ring"><b>39%</b></div>
-                        <p class="bname">Combustível</p>
-                        <p class="bval"><small>R$</small> 156<small>,00</small></p>
-                        <p class="bsub">de R$ 400,00</p>
+                      <p class="w-resta">Resta</p>
+                      <p class="w-val">R$ 465<small>de R$ 750</small></p>
+                      <div class="w-bar"><span class="track"><i style="width:62%"></i></span><b>62%</b></div>
+                    </div>
+                    <div class="wallet char">
+                      <div class="w-top">
+                        <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/></svg></span>
+                        <div><p class="w-seal">Benefício</p><p class="w-name">Combustível</p></div>
+                        <span class="w-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M11.8 6.2a8.2 8.2 0 0 1 0 11.6"/><path d="M15.1 3.8a11.6 11.6 0 0 1 0 16.4"/></svg></span>
                       </div>
+                      <p class="w-resta">Resta</p>
+                      <p class="w-val">R$ 156<small>de R$ 400</small></p>
+                      <div class="w-bar"><span class="track"><i style="width:39%"></i></span><b>39%</b></div>
                     </div>
-                    <div class="box" style="margin-top:12px">
-                      <p class="lbl">Fora do Em caixa</p>
-                      <p class="hint">Mercado e posto debitam do vale — sem inflar seu dinheiro livre.</p>
+                    <div class="w-note">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+                      <div><strong>Não entra no caixa</strong><span>Benefício é para uso específico.</span></div>
                     </div>
-                    <div class="box">
-                      <div class="kv"><span>Valor por dia trabalhado</span><b>Editável</b></div>
-                      <div class="kv"><span>Faltou ou atestado?</span><b>Ajusta o mês</b></div>
-                    </div>
-                    <div class="btns"><span class="hot">＋ Novo benefício</span></div>
+                    <div class="btns" style="margin-top:12px"><span class="plain">＋ Novo benefício</span></div>
                   </section>
 
                   <section class="slide" data-name="Relatórios">
