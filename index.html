@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="DOTE — Domine. Organize. Tenha. Equilibre. App financeiro sem conectar banco: caixa real, pode gastar hoje, contas e fixos, previsão de 30 dias e conquistas. Baixe o beta para Android." />
+    <link rel="icon" href="assets/dote-carvao.png" />
+    <title>DOTE — Seu dote, sob controle</title>
+    <style>
+      @font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(assets/anton.woff2) format("woff2")}
+      @font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/archivo.woff2) format("woff2")}
+      :root{
+        --bg:#0d0a08; --panel:#17120d; --panel2:#1e1710;
+        --line:rgba(255,214,178,.14);
+        --ink:#f7f0e6; --muted:#b8a892; --faint:#8a7a66;
+        --ember:#f2620f; --ember2:#ff8a2a; --brick:#c22e1f;
+        --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        --display:"Anton","Archivo",system-ui,sans-serif;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+        background:
+          radial-gradient(720px 480px at 88% -6%,rgba(242,98,15,.20),transparent 62%),
+          radial-gradient(560px 420px at -10% 34%,rgba(194,46,31,.12),transparent 60%),
+          linear-gradient(160deg,#14100b 0%,var(--bg) 46%,#0a0806 100%);
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+      @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+      header{display:flex;align-items:center;gap:12px;padding:20px 0 6px}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+      .brand img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(242,98,15,.45))}
+      .brand-word{font-family:var(--display);font-size:30px;letter-spacing:.05em;line-height:1}
+      .brand-word i{color:var(--ember);font-style:normal}
+      .chip{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ember2);border:1px solid rgba(255,138,42,.4);border-radius:999px;padding:7px 13px;background:rgba(242,98,15,.08)}
+
+      .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:34px 0 10px}
+      .lema{margin:0 0 16px;font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ember2)}
+      h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(58px,8.6vw,108px);line-height:.96;letter-spacing:.01em;text-transform:uppercase}
+      h1 .brasa{background:linear-gradient(92deg,var(--ember) 10%,var(--ember2) 58%,#ffb347 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .sub{margin:22px 0 0;font-size:clamp(16.5px,2vw,19px);line-height:1.55;color:var(--muted);max-width:44ch}
+      .sub strong{color:var(--ink)}
+      .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px}
+      .cta{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:17px;color:#fff;
+        background:linear-gradient(135deg,var(--ember2),var(--ember) 55%,var(--brick));
+        padding:17px 30px;border-radius:16px;box-shadow:0 14px 34px rgba(242,98,15,.34)}
+      .cta svg{width:20px;height:20px;flex:none}
+      .cta-meta{font-size:13.5px;line-height:1.45;color:var(--faint)}
+      .trust{display:flex;gap:11px;align-items:flex-start;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);max-width:52ch}
+      .trust svg{width:22px;height:22px;flex:none;color:var(--ember2);margin-top:1px}
+      .trust p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+      .trust strong{color:var(--ink)}
+
+      .phone-zone{position:relative;display:flex;justify-content:center}
+      .phone-zone::before{content:"";position:absolute;inset:8% 6% 2%;background:radial-gradient(closest-side,rgba(242,98,15,.30),transparent 72%);filter:blur(10px)}
+      .phone{position:relative;width:min(318px,80vw);border-radius:46px;padding:11px;background:#050403;border:1px solid rgba(255,214,178,.22);
+        box-shadow:0 34px 70px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.02),0 18px 44px rgba(242,98,15,.18);transform:rotate(2deg)}
+      .phone img{border-radius:36px;width:100%}
+
+      .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:48px 0 14px}
+      .card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:21px 19px}
+      .card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(242,98,15,.13);color:var(--ember2);margin-bottom:15px}
+      .card .ico svg{width:22px;height:22px}
+      .card h2{margin:0 0 7px;font-size:17px;font-weight:800;letter-spacing:.01em}
+      .card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+      .install{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;border:1px solid var(--line);border-radius:19px;
+        background:rgba(23,18,13,.72);padding:20px 24px;margin-bottom:34px}
+      .install h2{margin:0;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+      .install ol{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0;list-style:none;counter-reset:passo}
+      .install li{counter-increment:passo;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
+      .install li::before{content:counter(passo);font-family:var(--display);font-size:15px;color:#fff;background:linear-gradient(135deg,var(--ember2),var(--brick));
+        width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none}
+      .install li strong{color:var(--ink)}
+      .install .nota{flex-basis:100%;margin:0;font-size:13px;color:var(--faint)}
+
+      footer{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 0 30px;color:var(--faint);font-size:13.5px;text-align:center}
+      footer img{width:22px;height:22px;object-fit:contain}
+      footer .brand-word{font-size:17px;color:var(--muted)}
+
+      @media (max-width:880px){
+        .hero{grid-template-columns:1fr;gap:30px;padding-top:22px}
+        .phone{width:min(272px,74vw);transform:rotate(1.5deg)}
+        .phone img{height:452px;object-fit:cover;object-position:top;
+          -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+        .cards{grid-template-columns:1fr 1fr;margin-top:38px}
+        .install{flex-direction:column;align-items:flex-start;gap:14px}
+        .install ol{flex-direction:column;gap:11px}
+      }
+      @media (max-width:400px){
+        .card{padding:17px 15px}
+        .cta{width:100%;justify-content:center}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#" aria-label="DOTE">
+          <img src="assets/dote-carvao.png" alt="" />
+          <span class="brand-word">DOTE<i>/</i></span>
+        </a>
+        <span class="chip">Beta · Android</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="lema">Domine. Organize. Tenha. Equilibre.</p>
+            <h1>Seu dote,<br /><span class="brasa">sob controle.</span></h1>
+            <p class="sub">O app financeiro que mostra <strong>quanto você pode gastar hoje</strong> — direto, sem enrolação e <strong>sem conectar banco nenhum</strong>.</p>
+            <div class="cta-row">
+              <a class="cta" href="assets/dote-beta.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                Baixar o beta
+              </a>
+              <span class="cta-meta">Android 10 ou mais novo<br />Versão 1.1-beta · grátis</span>
+            </div>
+            <div class="trust">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+              <p><strong>Sem banco, sem Open Finance.</strong> Você registra tudo na mão e seus dados são só seus.</p>
+            </div>
+          </div>
+
+          <div class="phone-zone">
+            <div class="phone">
+              <img src="assets/tela-principal.jpg" alt="Tela principal do DOTE: em caixa, pode gastar hoje, saúde financeira, dívidas e contas" />
+            </div>
+          </div>
+        </section>
+
+        <section class="cards" aria-label="Principais funções">
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M16.5 12.5h.01"/></svg></div>
+            <h2>Caixa real</h2>
+            <p>Quanto tem de verdade — e quanto pode gastar hoje sem apertar.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+            <h2>Contas e fixos</h2>
+            <p>Vencimentos e gastos fixos sob controle, sem surpresa no fim do mês.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3.5-1 5.5-6 9-6 2.6 0 4 1.8 7 1.6"/><path d="M4 19h16"/></svg></div>
+            <h2>Previsão 30 dias</h2>
+            <p>Veja o próximo mês antes de ele chegar e ajuste a rota a tempo.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.2-1.8 4.6-3 6.2C7.7 10.9 7 12.4 7 14a5 5 0 0 0 10 0c0-1.8-.8-3.2-1.8-4.6-.4 1-1.1 1.7-2.2 2 .3-2.8-.2-5.9-1-8.4z"/></svg></div>
+            <h2>Conquistas</h2>
+            <p>Da Faísca à Fogueira: cada hábito bom vira progresso.</p>
+          </article>
+        </section>
+
+        <section class="install" aria-label="Como instalar o beta">
+          <h2>Instalar o beta</h2>
+          <ol>
+            <li><span><strong>Baixe</strong> o arquivo do app</span></li>
+            <li><span>Toque nele e permita <strong>“instalar desta fonte”</strong></span></li>
+            <li><span><strong>Crie sua conta</strong> e defina o PIN</span></li>
+          </ol>
+          <p class="nota">É beta, fora da loja — por isso o Android pede essa permissão. A primeira abertura pode demorar uns segundinhos.</p>
+        </section>
+      </main>
+
+      <footer>
+        <img src="assets/dote-carvao.png" alt="" />
+        <span class="brand-word">DOTE<i>/</i></span>
+        <span>Domine. Organize. Tenha. Equilibre.</span>
+      </footer>
+    </div>
+  </body>
+</html>
