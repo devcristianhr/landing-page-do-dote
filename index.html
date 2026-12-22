@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="DOTE — Domine. Organize. Tenha. Equilibre. App financeiro sem conectar banco: caixa real, pode gastar hoje, benefícios CLT com saldo próprio, previsão de 30 dias e conquistas. Baixe o beta para Android." />
+    <meta name="description" content="DOTE — Domine. Organize. Tenha. Equilibre. App financeiro sem conectar banco: caixa real, pode gastar hoje, benefícios CLT com saldo próprio, previsão de 30 dias e conquistas. Beta para Android e iPhone, sem App Store." />
     <link rel="icon" href="assets/dote-carvao.png" />
     <title>DOTE — Seu dote, sob controle</title>
     <style>
@@ -182,15 +182,18 @@
       .card h2{margin:0 0 7px;font-size:17px;font-weight:800;letter-spacing:.01em}
       .card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 
-      .install{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;border:1px solid var(--line);border-radius:19px;
-        background:rgba(23,18,13,.72);padding:20px 24px;margin-bottom:34px}
-      .install h2{margin:0;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-      .install ol{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0;list-style:none;counter-reset:passo}
-      .install li{counter-increment:passo;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
+      .install{border:1px solid var(--line);border-radius:19px;background:rgba(23,18,13,.72);padding:22px 24px;margin-bottom:34px}
+      .install h2{margin:0 0 18px;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase}
+      .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+      .install-path + .install-path{border-left:1px solid var(--line);padding-left:40px}
+      .install-path h3{margin:0 0 13px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ember2)}
+      .install ol{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none;counter-reset:passo}
+      .install li{counter-increment:passo;display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.45;color:var(--muted)}
       .install li::before{content:counter(passo);font-family:var(--display);font-size:15px;color:#fff;background:linear-gradient(135deg,var(--ember2),var(--brick));
         width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none}
       .install li strong{color:var(--ink)}
-      .install .nota{flex-basis:100%;margin:0;font-size:13px;color:var(--faint)}
+      .install a{color:var(--ember2);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+      .install .nota{margin:18px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--faint)}
 
       footer{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 0 30px;color:var(--faint);font-size:13.5px;text-align:center}
       footer img{width:22px;height:22px;object-fit:contain}
@@ -221,8 +224,9 @@
         .w-note{margin-top:10px;padding:10px 12px}
         .slide-name{min-width:0}
         .cards{grid-template-columns:1fr 1fr;margin-top:38px}
-        .install{flex-direction:column;align-items:flex-start;gap:14px}
-        .install ol{flex-direction:column;gap:11px}
+        .install{padding:20px 18px}
+        .install-grid{grid-template-columns:1fr;gap:22px}
+        .install-path + .install-path{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
       }
       @media (max-width:400px){
         .card{padding:17px 15px}
@@ -237,7 +241,7 @@
           <img src="assets/dote-carvao.png" alt="" />
           <span class="brand-word">DOTE<i>/</i></span>
         </a>
-        <span class="chip">Beta · Android</span>
+        <span class="chip">Beta · Android e iPhone</span>
       </header>
 
       <main>
@@ -251,7 +255,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
                 Baixar o beta
               </a>
-              <span class="cta-meta">Android 10 ou mais novo<br />Versão 1.1-beta · grátis</span>
+              <span class="cta-meta">Android 10 ou mais novo · Versão 1.1-beta<br />iPhone pelo Safari, sem App Store · grátis</span>
             </div>
             <div class="trust">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
@@ -426,14 +430,27 @@
           </article>
         </section>
 
-        <section class="install" aria-label="Como instalar o beta">
+        <section class="install" aria-label="Como instalar o beta no Android e no iPhone">
           <h2>Instalar o beta</h2>
-          <ol>
-            <li><span><strong>Baixe</strong> o arquivo do app</span></li>
-            <li><span>Toque nele e permita <strong>“instalar desta fonte”</strong></span></li>
-            <li><span><strong>Crie sua conta</strong> e defina o PIN</span></li>
-          </ol>
-          <p class="nota">É beta, fora da loja — por isso o Android pede essa permissão. A primeira abertura pode demorar uns segundinhos.</p>
+          <div class="install-grid">
+            <div class="install-path">
+              <h3>Android</h3>
+              <ol>
+                <li><span><strong>Baixe o beta</strong> (arquivo do app)</span></li>
+                <li><span>Toque nele e permita <strong>“instalar desta fonte”</strong></span></li>
+                <li><span><strong>Crie sua conta</strong> e defina o PIN</span></li>
+              </ol>
+            </div>
+            <div class="install-path">
+              <h3>iPhone · sem App Store</h3>
+              <ol>
+                <li><span>Abra <a href="https://dote-production-3460590e.up.railway.app">dote-production-3460590e.up.railway.app</a> no <strong>Safari</strong></span></li>
+                <li><span>Toque em <strong>Compartilhar</strong> → <strong>Adicionar à Tela de Início</strong></span></li>
+                <li><span>Vira <strong>ícone na tela inicial</strong> e abre em tela cheia</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="nota">É beta, fora das lojas — por isso o Android pede essa permissão. A primeira abertura pode demorar uns segundinhos.</p>
         </section>
       </main>
 
