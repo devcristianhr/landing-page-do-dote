@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="DOTE — Domine. Organize. Tenha. Equilibre. App financeiro sem conectar banco: caixa real, pode gastar hoje, contas e fixos, previsão de 30 dias e conquistas. Baixe o beta para Android." />
+    <meta name="description" content="DOTE — Domine. Organize. Tenha. Equilibre. App financeiro sem conectar banco: caixa real, pode gastar hoje, benefícios CLT com saldo próprio, previsão de 30 dias e conquistas. Baixe o beta para Android." />
     <link rel="icon" href="assets/dote-carvao.png" />
     <title>DOTE — Seu dote, sob controle</title>
     <style>
@@ -115,6 +115,14 @@
       .jornada .kv{align-items:center}
       .jornada .kv b{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.05em}
       .jornada .here{color:var(--brick)}
+      .ben-grid{display:flex;gap:12px}
+      .ben{flex:1;background:#fffaf1;border:1px solid rgba(60,40,20,.11);border-radius:19px;padding:16px 10px 14px;text-align:center;box-shadow:0 8px 20px rgba(84,56,24,.07)}
+      .ben .ring{width:68px;height:68px;margin:0 auto;background:conic-gradient(var(--c,var(--ember)) 0 var(--p,50%),#e8dcc6 var(--p,50%) 100%)}
+      .ben .ring b{width:54px;height:54px;font-size:14px}
+      .ben .bname{margin:11px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a3a24}
+      .ben .bval{margin:4px 0 0;font-family:var(--display);font-size:25px;line-height:1;color:#211a13;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .ben .bval small{font-size:15px}
+      .ben .bsub{margin:5px 0 0;font-size:11.5px;color:#7a6a58}
       .float{position:absolute;z-index:6;display:flex;align-items:center;gap:11px;max-width:212px;padding:13px 16px 13px 13px;border-radius:18px;
         background:rgba(26,19,13,.88);border:1px solid rgba(255,138,42,.42);box-shadow:0 20px 42px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
       .float .fic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(242,98,15,.18);color:var(--ember2)}
@@ -173,6 +181,11 @@
         .row .val{font-size:26px}
         .ring{width:66px;height:66px}
         .ring b{width:52px;height:52px}
+        .ben{padding:13px 8px 11px}
+        .ben .ring{width:56px;height:56px}
+        .ben .ring b{width:44px;height:44px;font-size:12.5px}
+        .ben .bname{margin-top:8px}
+        .ben .bval{font-size:21px}
         .slide-name{min-width:0}
         .cards{grid-template-columns:1fr 1fr;margin-top:38px}
         .install{flex-direction:column;align-items:flex-start;gap:14px}
@@ -215,7 +228,7 @@
 
           <div class="phone-zone">
             <div class="phone-wrap">
-              <div class="phone" role="img" aria-label="Telas do DOTE: em caixa e pode gastar hoje, relatórios, objetivos e conquistas">
+              <div class="phone" role="img" aria-label="Telas do DOTE: em caixa e pode gastar hoje, benefícios CLT, relatórios, objetivos e conquistas">
                 <div class="screen" id="slides">
                   <section class="slide on" data-name="Seu dia">
                     <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span>
@@ -236,6 +249,34 @@
                       <div class="kv"><span>Entradas no mês</span><b>R$ 2.000,00</b></div>
                       <div class="kv"><span>Dívidas e contas</span><b>R$ 0,00</b></div>
                     </div>
+                  </section>
+
+                  <section class="slide" data-name="Benefícios">
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span></div>
+                    <p class="back">‹ VOLTAR · BENEFÍCIOS</p>
+                    <div class="ben-grid">
+                      <div class="ben" style="--p:62%;--c:var(--ember)">
+                        <div class="ring"><b>62%</b></div>
+                        <p class="bname">Alimentação</p>
+                        <p class="bval"><small>R$</small> 465<small>,00</small></p>
+                        <p class="bsub">de R$ 750,00</p>
+                      </div>
+                      <div class="ben" style="--p:39%;--c:var(--brick)">
+                        <div class="ring"><b>39%</b></div>
+                        <p class="bname">Combustível</p>
+                        <p class="bval"><small>R$</small> 156<small>,00</small></p>
+                        <p class="bsub">de R$ 400,00</p>
+                      </div>
+                    </div>
+                    <div class="box" style="margin-top:12px">
+                      <p class="lbl">Fora do Em caixa</p>
+                      <p class="hint">Mercado e posto debitam do vale — sem inflar seu dinheiro livre.</p>
+                    </div>
+                    <div class="box">
+                      <div class="kv"><span>Valor por dia trabalhado</span><b>Editável</b></div>
+                      <div class="kv"><span>Faltou ou atestado?</span><b>Ajusta o mês</b></div>
+                    </div>
+                    <div class="btns"><span class="hot">＋ Novo benefício</span></div>
                   </section>
 
                   <section class="slide" data-name="Relatórios">
@@ -331,9 +372,9 @@
             <p>Quanto tem de verdade — e quanto pode gastar hoje sem apertar.</p>
           </article>
           <article class="card">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-            <h2>Contas e fixos</h2>
-            <p>Vencimentos e gastos fixos sob controle, sem surpresa no fim do mês.</p>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 7v1.6M13.5 11.2v1.6M13.5 15.4V17"/></svg></div>
+            <h2>Benefícios CLT</h2>
+            <p>Vale alimentação e combustível com saldo próprio, fora do caixa. Valor editável por dia trabalhado.</p>
           </article>
           <article class="card">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3.5-1 5.5-6 9-6 2.6 0 4 1.8 7 1.6"/><path d="M4 19h16"/></svg></div>
