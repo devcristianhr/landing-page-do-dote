@@ -56,11 +56,88 @@
       .trust p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
       .trust strong{color:var(--ink)}
 
-      .phone-zone{position:relative;display:flex;justify-content:center}
-      .phone-zone::before{content:"";position:absolute;inset:8% 6% 2%;background:radial-gradient(closest-side,rgba(242,98,15,.30),transparent 72%);filter:blur(10px)}
-      .phone{position:relative;width:min(318px,80vw);border-radius:46px;padding:11px;background:#050403;border:1px solid rgba(255,214,178,.22);
-        box-shadow:0 34px 70px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.02),0 18px 44px rgba(242,98,15,.18);transform:rotate(2deg)}
-      .phone img{border-radius:36px;width:100%}
+      .phone-zone{position:relative;display:flex;flex-direction:column;align-items:center}
+      .phone-zone::before{content:"";position:absolute;inset:6% 4% 8%;background:radial-gradient(closest-side,rgba(242,98,15,.32),transparent 72%);filter:blur(12px)}
+      .phone-wrap{position:relative}
+      .phone{position:relative;width:min(320px,80vw);border-radius:46px;padding:11px;background:#050403;border:1px solid rgba(255,214,178,.25);
+        box-shadow:0 34px 70px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.02),0 18px 44px rgba(242,98,15,.20)}
+      .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:0 0 16px 16px;background:#050403;z-index:5}
+      .screen{position:relative;height:586px;border-radius:36px;overflow:hidden;background:#f3ede2;color:#211a13}
+      .slide{position:absolute;inset:0;padding:44px 17px 20px;opacity:0;transform:translateX(26px) scale(.992);transition:opacity .65s ease,transform .65s ease;pointer-events:none;
+        background:radial-gradient(300px 200px at 90% -4%,rgba(242,98,15,.14),transparent 65%),linear-gradient(175deg,#f7f1e6,#efe6d6)}
+      .slide.on{opacity:1;transform:none;pointer-events:auto}
+      .app-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+      .app-head img{width:30px;height:30px;object-fit:contain}
+      .app-head .aw{font-family:var(--display);font-size:23px;letter-spacing:.05em;line-height:1;color:#211a13}
+      .app-head .aw i{color:var(--ember);font-style:normal}
+      .app-head .dots{margin-left:auto;display:flex;gap:7px}
+      .app-head .dots span{width:31px;height:31px;border-radius:50%;background:#fffaf1;border:1px solid rgba(60,40,20,.13);display:grid;place-items:center;color:#5c4c39}
+      .app-head .dots svg{width:16px;height:16px}
+      .back{font-size:11px;font-weight:800;letter-spacing:.06em;color:#8a7458;margin:-4px 0 12px}
+      .box{background:#fffaf1;border:1px solid rgba(60,40,20,.11);border-radius:19px;padding:17px 17px 15px;box-shadow:0 8px 20px rgba(84,56,24,.07)}
+      .box + .box{margin-top:12px}
+      .lbl{margin:0;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9a3a24}
+      .lbl.dim{color:#8a7458}
+      .val{white-space:nowrap;margin:5px 0 0;font-family:var(--display);font-weight:400;font-size:40px;line-height:1;letter-spacing:.015em;color:#211a13;font-variant-numeric:tabular-nums}
+      .val small{font-size:22px}
+      .hint{margin:7px 0 0;font-size:12.5px;line-height:1.45;color:#7a6a58}
+      .row{display:flex;gap:12px;margin-top:12px}
+      .row .box{flex:1;margin:0;padding:15px 15px 13px}
+      .row .val{font-size:29px}
+      .ring{width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;
+        background:conic-gradient(var(--brick) 0 58%,#e8dcc6 58% 100%)}
+      .ring b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fffaf1;font-size:14px;line-height:1.15;color:#211a13}
+      .ring b small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.05em;color:#8a7458}
+      .btns{display:flex;gap:10px;margin-top:15px}
+      .btns span{flex:1;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:11px 4px;border-radius:999px;border:1.5px solid rgba(60,40,20,.28);color:#3a2d1f;background:#fdf8ee}
+      .btns span.hot{background:linear-gradient(135deg,var(--ember2),var(--brick));border-color:transparent;color:#fff}
+      .ok{color:#b34a12;font-weight:800}
+      .bar{height:9px;border-radius:99px;background:#e8dcc6;overflow:hidden;margin-top:12px}
+      .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brick),var(--ember2))}
+      .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(60,40,20,.09);font-size:13px;color:#7a6a58}
+      .kv:last-child{border-bottom:0;padding-bottom:2px}
+      .kv b{color:#211a13;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .seg{display:flex;background:#e9ddc9;border-radius:999px;padding:4px;margin-bottom:12px}
+      .seg span{flex:1;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:8px 0;border-radius:999px;color:#8a7458}
+      .seg span.on{background:#211a13;color:#f7f0e6}
+      .chart{display:flex;align-items:flex-end;gap:9px;height:118px;margin-top:16px;padding:0 2px;border-bottom:2px solid rgba(60,40,20,.16)}
+      .chart i{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(180deg,var(--ember2),var(--brick))}
+      .chart i.alt{background:linear-gradient(180deg,#d8c6a6,#b9a27e)}
+      .months{display:flex;gap:9px;margin-top:7px}
+      .months span{flex:1;text-align:center;font-size:10.5px;font-weight:700;color:#8a7458;text-transform:uppercase}
+      .legend{display:flex;gap:16px;margin-top:13px;font-size:12px;color:#7a6a58}
+      .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--ember)}
+      .legend .alt b{background:#c3ab84}
+      .nivel{display:flex;align-items:center;gap:13px}
+      .flame{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--ember2),var(--brick));box-shadow:0 10px 22px rgba(194,46,31,.32)}
+      .flame svg{width:26px;height:26px}
+      .jornada{margin-top:6px}
+      .jornada .kv{align-items:center}
+      .jornada .kv b{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.05em}
+      .jornada .here{color:var(--brick)}
+      .float{position:absolute;z-index:6;display:flex;align-items:center;gap:11px;max-width:212px;padding:13px 16px 13px 13px;border-radius:18px;
+        background:rgba(26,19,13,.88);border:1px solid rgba(255,138,42,.42);box-shadow:0 20px 42px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+      .float .fic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(242,98,15,.18);color:var(--ember2)}
+      .float .fic svg{width:20px;height:20px}
+      .float p{margin:0;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+      .float strong{display:block;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);font-variant-numeric:tabular-nums}
+      .float-a{left:-198px;top:23%}
+      .float-b{right:-198px;bottom:17%}
+      @media (prefers-reduced-motion:no-preference){
+        .float-a{animation:flutua 5.2s ease-in-out infinite}
+        .float-b{animation:flutua 6s ease-in-out -2.4s infinite}
+        @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      }
+      @media (max-width:1180px) and (min-width:881px){
+        .float-a{left:-34px;top:-24px}
+        .float-b{right:-34px;bottom:-20px}
+      }
+      .slide-nav{display:flex;align-items:center;gap:14px;margin-top:20px;position:relative;z-index:2}
+      .slide-name{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember2);min-width:118px;text-align:right}
+      .slide-dots{display:flex;gap:8px}
+      .slide-dots button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+      .slide-dots button i{width:8px;height:8px;border-radius:99px;background:rgba(255,214,178,.32);transition:all .35s ease}
+      .slide-dots button.on i{width:26px;background:linear-gradient(90deg,var(--ember2),var(--brick))}
 
       .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:48px 0 14px}
       .card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:21px 19px}
@@ -84,10 +161,19 @@
       footer .brand-word{font-size:17px;color:var(--muted)}
 
       @media (max-width:880px){
-        .hero{grid-template-columns:1fr;gap:30px;padding-top:22px}
-        .phone{width:min(272px,74vw);transform:rotate(1.5deg)}
-        .phone img{height:452px;object-fit:cover;object-position:top;
-          -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+        .hero{grid-template-columns:1fr;gap:34px;padding-top:22px}
+        .phone{width:min(300px,78vw)}
+        .screen{height:552px}
+        .phone-zone{margin-top:14px}
+        .float{max-width:172px;padding:10px 12px 10px 10px}
+        .float strong{font-size:15px}
+        .float-a{left:-10px;top:-24px}
+        .float-b{right:-10px;bottom:-20px}
+        .val{font-size:35px}
+        .row .val{font-size:26px}
+        .ring{width:66px;height:66px}
+        .ring b{width:52px;height:52px}
+        .slide-name{min-width:0}
         .cards{grid-template-columns:1fr 1fr;margin-top:38px}
         .install{flex-direction:column;align-items:flex-start;gap:14px}
         .install ol{flex-direction:column;gap:11px}
@@ -128,8 +214,112 @@
           </div>
 
           <div class="phone-zone">
-            <div class="phone">
-              <img src="assets/tela-principal.jpg" alt="Tela principal do DOTE: em caixa, pode gastar hoje, saúde financeira, dívidas e contas" />
+            <div class="phone-wrap">
+              <div class="phone" role="img" aria-label="Telas do DOTE: em caixa e pode gastar hoje, relatórios, objetivos e conquistas">
+                <div class="screen" id="slides">
+                  <section class="slide on" data-name="Seu dia">
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span>
+                      <span class="dots"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span></span></div>
+                    <div class="box">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                        <div><p class="lbl">Em caixa</p><p class="val"><small>R$</small> 870<small>,00</small></p><p class="hint">Ver evolução ›</p></div>
+                        <div class="ring"><b><span>58%<small>DO MÊS</small></span></b></div>
+                      </div>
+                      <div class="btns"><span>＋ Entrada</span><span class="hot">＋ Gasto</span></div>
+                    </div>
+                    <div class="row">
+                      <div class="box"><p class="lbl">Pode gastar hoje</p><p class="val"><small>R$</small> 62<small>,14</small></p><p class="hint"><span class="ok">● Folgado</span><br />Cabe no bolso hoje.</p></div>
+                      <div class="box"><p class="lbl">Saúde financeira</p><p class="val">80 <small>/ 100</small></p><p class="hint"><span class="ok">Saudável 🔥</span><br />Toque para ver por quê.</p></div>
+                    </div>
+                    <div class="box" style="margin-top:12px">
+                      <div class="kv"><span>Já foi gasto no mês</span><b>R$ 1.130,00</b></div>
+                      <div class="kv"><span>Entradas no mês</span><b>R$ 2.000,00</b></div>
+                      <div class="kv"><span>Dívidas e contas</span><b>R$ 0,00</b></div>
+                    </div>
+                  </section>
+
+                  <section class="slide" data-name="Relatórios">
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span></div>
+                    <p class="back">‹ VOLTAR · RELATÓRIOS</p>
+                    <div class="seg"><span>Semanal</span><span class="on">Mensal</span></div>
+                    <div class="box">
+                      <p class="lbl dim">Saldo do período</p>
+                      <p class="val"><small>R$</small> 870<small>,00</small></p>
+                      <p class="hint"><span class="ok">+44% das entradas</span> ficaram no caixa.</p>
+                      <div class="chart" aria-hidden="true">
+                        <i class="alt" style="height:38%"></i><i style="height:52%"></i><i class="alt" style="height:46%"></i><i style="height:68%"></i><i class="alt" style="height:58%"></i><i style="height:88%"></i>
+                      </div>
+                      <div class="months"><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+                      <div class="legend"><span><b></b>Entradas</span><span class="alt"><b></b>Gastos</span></div>
+                    </div>
+                    <div class="box">
+                      <div class="kv"><span>Entradas</span><b>R$ 2.000,00</b></div>
+                      <div class="kv"><span>Gastos</span><b>R$ 1.130,00</b></div>
+                      <div class="kv"><span>Guardado</span><b>R$ 0,00</b></div>
+                    </div>
+                  </section>
+
+                  <section class="slide" data-name="Objetivos">
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span></div>
+                    <p class="back">‹ VOLTAR · OBJETIVOS</p>
+                    <div class="box">
+                      <p class="lbl dim">Total guardado</p>
+                      <p class="val"><small>R$</small> 2.250<small>,00</small></p>
+                      <div class="bar"><i style="width:23%"></i></div>
+                      <p class="hint"><span class="ok">23% das metas</span> · aporte de R$ 350,00/mês</p>
+                    </div>
+                    <div class="box">
+                      <p class="lbl">Reserva de emergência</p>
+                      <p class="val" style="font-size:33px"><small>R$</small> 1.850<small>,00</small></p>
+                      <p class="hint">de R$ 6.000,00 · <span class="ok">31%</span></p>
+                      <div class="bar"><i style="width:31%"></i></div>
+                      <div style="margin-top:10px">
+                        <div class="kv"><span>Ainda falta</span><b>R$ 4.150,00</b></div>
+                        <div class="kv"><span>Por mês até o prazo</span><b>R$ 592,86</b></div>
+                        <div class="kv"><span>Prazo</span><b>30/06/2027</b></div>
+                      </div>
+                    </div>
+                    <div class="btns"><span class="hot">＋ Nova meta</span></div>
+                  </section>
+
+                  <section class="slide" data-name="Conquistas">
+                    <div class="app-head"><img src="assets/dote-carvao.png" alt="" /><span class="aw">DOTE<i>/</i></span></div>
+                    <p class="back">‹ VOLTAR · CONQUISTAS</p>
+                    <div class="box">
+                      <div class="nivel">
+                        <span class="flame"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.9 3-1.7 4.4-2.9 6C7.8 10.2 7 11.8 7 13.7a5 5 0 0 0 10 0c0-1.8-.8-3.2-1.8-4.6-.4 1-1.1 1.7-2.2 2 .3-2.8-.1-5.9-1-8.6z"/></svg></span>
+                        <div><p class="lbl dim">Seu nível</p><p class="val" style="font-size:34px">FAÍSCA</p><p class="hint">10 XP · faltam 140 XP para virar <b>Brasa</b></p></div>
+                      </div>
+                      <div class="bar"><i style="width:7%"></i></div>
+                    </div>
+                    <div class="box jornada">
+                      <div class="kv"><b class="here">FAÍSCA · você está aqui</b><span>0 XP</span></div>
+                      <div class="kv"><b>BRASA</b><span>150 XP</span></div>
+                      <div class="kv"><b>CHAMA</b><span>450 XP</span></div>
+                      <div class="kv"><b>FOGUEIRA</b><span>900 XP</span></div>
+                    </div>
+                    <div class="box">
+                      <p class="lbl">Perto de acender</p>
+                      <p class="hint" style="margin-top:9px"><b style="color:#211a13">Semana sem lanche</b> · +30 XP<br />5 de 7 dias sem lanche.</p>
+                      <div class="bar"><i style="width:71%"></i></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div class="float float-a" aria-hidden="true">
+                <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M16.5 12.5h.01"/></svg></span>
+                <p>Pode gastar hoje<strong>R$ 62,14</strong></p>
+              </div>
+              <div class="float float-b" aria-hidden="true">
+                <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 15c3.5-1 5.5-6 9-6 2.6 0 4 1.8 7 1.6"/><path d="M4 19h16"/></svg></span>
+                <p>Previsão 30 dias<strong>Veja o aperto antes</strong></p>
+              </div>
+            </div>
+
+            <div class="slide-nav">
+              <span class="slide-name" id="slide-name">Seu dia</span>
+              <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Telas do DOTE"></div>
             </div>
           </div>
         </section>
@@ -174,5 +364,38 @@
         <span>Domine. Organize. Tenha. Equilibre.</span>
       </footer>
     </div>
+    <script>
+      (function () {
+        var slides = Array.prototype.slice.call(document.querySelectorAll("#slides .slide"));
+        var dotsBox = document.getElementById("slide-dots");
+        var nameEl = document.getElementById("slide-name");
+        var zone = document.querySelector(".phone-zone");
+        var idx = 0, timer = null;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var dots = slides.map(function (s, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", "Ver tela: " + s.getAttribute("data-name"));
+          b.innerHTML = "<i></i>";
+          b.addEventListener("click", function () { go(i); restart(); });
+          dotsBox.appendChild(b);
+          return b;
+        });
+        function go(i) {
+          idx = (i + slides.length) % slides.length;
+          slides.forEach(function (s, j) { s.classList.toggle("on", j === idx); });
+          dots.forEach(function (d, j) { d.classList.toggle("on", j === idx); });
+          nameEl.textContent = slides[idx].getAttribute("data-name");
+        }
+        function restart() {
+          if (reduced) return;
+          clearInterval(timer);
+          timer = setInterval(function () { go(idx + 1); }, 3600);
+        }
+        zone.addEventListener("pointerenter", function () { clearInterval(timer); });
+        zone.addEventListener("pointerleave", restart);
+        go(0); restart();
+      })();
+    </script>
   </body>
 </html>
